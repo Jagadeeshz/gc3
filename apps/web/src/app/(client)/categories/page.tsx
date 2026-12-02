@@ -265,7 +265,7 @@ export default function CategoriesPage() {
             <button
               type="submit"
               disabled={busy}
-              className="min-h-10 rounded-[12px] border border-[#8B6410]/60 btn-gold px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-h-10 rounded-[12px] border border-[#A97818]/60 btn-gold px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60"
             >
               {busy ? 'Saving…' : editingId ? 'Save changes' : 'Create category'}
             </button>

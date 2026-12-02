@@ -32,22 +32,22 @@ const TINTS: Record<KpiTint, { wash: string; edge: string; ink: string }> = {
   teal: {
     wash: 'linear-gradient(145deg, rgba(242,213,130,0.20), rgba(242,213,130,0.03) 62%, transparent)',
     edge: 'rgba(242,213,130,0.32)',
-    ink: '#f2d582',
+    ink: '#E2C777',
   },
   violet: {
     wash: 'linear-gradient(145deg, rgba(139,100,16,0.30), rgba(139,100,16,0.05) 62%, transparent)',
     edge: 'rgba(139,100,16,0.38)',
-    ink: '#c9911a',
+    ink: '#D9B65D',
   },
   gold: {
     wash: 'linear-gradient(145deg, rgba(201,145,26,0.22), rgba(201,145,26,0.03) 62%, transparent)',
     edge: 'rgba(201,145,26,0.34)',
-    ink: '#c9911a',
+    ink: '#D9B65D',
   },
   sky: {
     wash: 'linear-gradient(145deg, rgba(255,241,207,0.18), rgba(255,241,207,0.03) 62%, transparent)',
     edge: 'rgba(255,241,207,0.28)',
-    ink: '#fff1cf',
+    ink: '#F6EBD0',
   },
   rose: {
     wash: 'linear-gradient(145deg, rgba(214,96,68,0.20), rgba(214,96,68,0.03) 62%, transparent)',

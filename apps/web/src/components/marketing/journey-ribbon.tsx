@@ -73,11 +73,11 @@ export function JourneyRibbon() {
           >
             <defs>
               <linearGradient id="jr-prism" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stopColor="#3300ff" />
-                <stop offset="32%" stopColor="#0055ff" />
-                <stop offset="62%" stopColor="#00bfff" />
-                <stop offset="86%" stopColor="#00ddaa" />
-                <stop offset="100%" stopColor="#b4ffe6" />
+                <stop offset="0%" stopColor="#7B00FF" />
+                <stop offset="34%" stopColor="#C026D3" />
+                <stop offset="66%" stopColor="#D9B65D" />
+                <stop offset="100%" stopColor="#22D3EE" />
+                
               </linearGradient>
             </defs>
 
@@ -86,7 +86,7 @@ export function JourneyRibbon() {
 
             {NODES.map((node) => (
               <g key={node.x}>
-                <circle cx={node.x} cy={node.y} r="19" fill="#0d0c11" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+                <circle cx={node.x} cy={node.y} r="19" fill="#07080B" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
                 <text
                   x={node.x}
                   y={node.y + 4}

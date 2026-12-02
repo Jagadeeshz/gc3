@@ -303,7 +303,7 @@ export default function ServicesPage() {
                       className={[
                         'rounded-lg border px-2.5 py-1 text-[11px] capitalize transition-colors',
                         draft.priority === priority
-                          ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]-light'
+                          ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]-light'
                           : 'border-white/10 text-ghost-muted hover:text-ghost',
                       ].join(' ')}
                     >

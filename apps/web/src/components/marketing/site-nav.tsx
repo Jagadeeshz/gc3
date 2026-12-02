@@ -89,7 +89,7 @@ export function SiteNav() {
               <a
                 key={item.href}
                 href={item.href}
-                className="relative py-2 text-[13px] text-ghost-muted transition-colors duration-200 hover:text-ghost after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-gold/70 after:transition-transform after:duration-300 hover:after:scale-x-100"
+                className="relative py-2 text-[13px] text-ghost-muted transition-colors duration-200 hover:text-ghost after:absolute after:inset-x-0 after:-bottom-px after:h-[2px] after:origin-left after:scale-x-0 after:[background-image:var(--spectrum-line)] after:transition-transform after:duration-300 hover:after:scale-x-100"
               >
                 {item.label}
               </a>
@@ -124,6 +124,7 @@ export function SiteNav() {
             </button>
           </div>
         </div>
+        <div className="site-spectrum" aria-hidden="true" />
       </header>
 
       {open ? (

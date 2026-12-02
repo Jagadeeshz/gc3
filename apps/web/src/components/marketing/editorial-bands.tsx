@@ -14,6 +14,7 @@ const PODS = ['Creative', 'Growth', 'Strategy', 'Automation', 'Interactive', 'RE
 export function PodStrip() {
   return (
     <section aria-label="The catalogue" className="ed-strip">
+      <div className="section-spectrum" aria-hidden="true" />
       <div className="nova-shell ed-strip__inner">
         {PODS.map((name, i) => (
           <span key={name} className="ed-strip__item">

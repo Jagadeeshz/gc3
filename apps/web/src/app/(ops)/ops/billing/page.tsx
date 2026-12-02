@@ -42,7 +42,7 @@ const STATUS_TONE: Record<InvoiceStatus, string> = {
   DRAFT: 'border-white/15 bg-white/5 text-muted',
   ISSUED: 'border-gold/35 bg-gold/10 text-gold-light',
   OVERDUE: 'border-red-400/35 bg-red-400/10 text-red-300',
-  PAID: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]',
+  PAID: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]',
   VOID: 'border-white/15 bg-white/5 text-muted',
 };
 

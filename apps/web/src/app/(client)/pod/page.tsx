@@ -143,8 +143,8 @@ export default function PodPage() {
                   <span
                     className={`rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] ${
                       request.podId
-                        ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]'
-                        : 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]'
+                        ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]'
+                        : 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]'
                     }`}
                   >
                     {request.podId ? 'Routed' : 'Awaiting routing'}

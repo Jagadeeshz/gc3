@@ -161,7 +161,7 @@ export function PlatformBand() {
           return (
             <article
               key={feature.title}
-              className="rounded-[12px] border border-[rgba(255,255,255,0.10)] bg-[#13121a] b-surface p-4 transition-colors hover:border-[color:var(--color-gold-light)]"
+              className="rounded-[12px] border border-[rgba(255,255,255,0.10)] bg-[#0B0D12] b-surface p-4 transition-colors hover:border-[color:var(--color-gold-light)]"
             >
               <Icon aria-hidden className="size-4 text-[color:var(--color-gold-light)]" strokeWidth={1.75} />
               <h3 className="mt-2.5 text-[13px] font-semibold text-ghost">{feature.title}</h3>
@@ -231,7 +231,7 @@ export function PricingFaq() {
           const expanded = open === index;
 
           return (
-            <div key={item.q} className="bg-[#13121a] b-surface">
+            <div key={item.q} className="bg-[#0B0D12] b-surface">
               <button
                 type="button"
                 onClick={() => setOpen(expanded ? null : index)}

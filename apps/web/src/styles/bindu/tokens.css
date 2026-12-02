@@ -19,10 +19,10 @@
   --bindu-shunya-4: #A8A296;
 
   /* ── SOMA GOLD (CTA buttons ONLY) ── */
-  --bindu-soma-light: #F2D582;
-  --bindu-soma-mid:   #C9911A;
-  --bindu-soma-deep:  #8B6410;
-  --bindu-soma-gradient: linear-gradient(120deg, #F2D582 0%, #C9911A 52%, #8B6410 100%);
+  --bindu-soma-light: #E2C777;
+  --bindu-soma-mid:   #D9B65D;
+  --bindu-soma-deep:  #A97818;
+  --bindu-soma-gradient: linear-gradient(120deg, #E2C777 0%, #D9B65D 52%, #A97818 100%);
 
   /* ── SPECTRUM (bars, borders, orbital ring ONLY — 9-color rainbow) ── */
   --bindu-spectrum-gradient: linear-gradient(90deg,

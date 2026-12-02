@@ -50,8 +50,8 @@ function podTexture(THREE: typeof import('three'), pod: Pod, index: number) {
   if (!g) return new THREE.Texture();
 
   const grad = g.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, '#17161d');
-  grad.addColorStop(1, '#0d0c11');
+  grad.addColorStop(0, '#11141A');
+  grad.addColorStop(1, '#07080B');
   g.fillStyle = grad;
   g.fillRect(0, 0, W, H);
 
@@ -73,7 +73,7 @@ function podTexture(THREE: typeof import('three'), pod: Pod, index: number) {
   g.fill();
 
   // index
-  g.fillStyle = '#c9911a';
+  g.fillStyle = '#D9B65D';
   g.font = '700 34px Georgia, "Times New Roman", serif';
   g.fillText(String(index + 1).padStart(2, '0'), 56, 96);
 
@@ -83,7 +83,7 @@ function podTexture(THREE: typeof import('three'), pod: Pod, index: number) {
   g.fillText(pod.name, 56, 208);
 
   // the one line about the outcome
-  g.fillStyle = '#b9b8bb';
+  g.fillStyle = '#A7A9B0';
   g.font = '400 26px system-ui, -apple-system, Segoe UI, sans-serif';
   const words = pod.note.split(' ');
   let line = '';
@@ -101,7 +101,7 @@ function podTexture(THREE: typeof import('three'), pod: Pod, index: number) {
   if (line) g.fillText(line, 56, y);
 
   // pool
-  g.fillStyle = '#f2d582';
+  g.fillStyle = '#E2C777';
   g.font = '500 30px "DM Mono", ui-monospace, monospace';
   g.fillText(pod.pool, 56, H - 108);
 

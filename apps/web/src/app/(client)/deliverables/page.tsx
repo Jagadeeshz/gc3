@@ -27,11 +27,11 @@ import { EmptyState, ErrorNote, Loading, PageHeader, Panel } from '@/components/
  * (bounded), and released assets can be downloaded straight from here.
  */
 const TONE: Record<string, string> = {
-  RELEASED: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]',
-  APPROVED: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]',
-  IN_REVIEW: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]',
-  PENDING: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]',
-  IN_PROGRESS: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]',
+  RELEASED: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]',
+  APPROVED: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]',
+  IN_REVIEW: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]',
+  PENDING: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]',
+  IN_PROGRESS: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]',
   REJECTED: 'border-red-400/35 bg-red-400/10 text-red-300',
 };
 

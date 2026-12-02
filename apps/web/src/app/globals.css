@@ -62,35 +62,42 @@ body {
  * opposite. Raga-teal is the spectrum's midpoint and the colour already used for status.
  */
 :root {
-  --spectrum-accent: #c9911a;
+  --spectrum-accent: #D9B65D;
+  /* The handoff's spectrum: violet → magenta → gold → cyan, thin rules and edges only. */
+  --spectrum-line: linear-gradient(90deg, #7B00FF 0%, #C026D3 34%, #D9B65D 66%, #22D3EE 100%);
+}
+
+/* Every rim, rule and edge that already referenced the vendor spectrum now uses the brand four. */
+:root {
+  --bindu-spectrum-gradient: var(--spectrum-line);
 }
 
 @theme {
   /* BINDU void family */
-  --color-void: #0d0c11;
-  --color-void-secondary: #13121a;
-  --color-graphite: #17161d;
-  --color-graphite-elevated: #1e1d26;
+  --color-void: #07080B;
+  --color-void-secondary: #0B0D12;
+  --color-graphite: #11141A;
+  --color-graphite-elevated: #171B22;
 
   /* BINDU shunya family */
-  --color-mineral: #f3f0e8;
-  --color-stone: #e6e2d6;
-  --color-editorial: #faf8f2;
-  --color-warm: #ffffff;
+  --color-mineral: #F2EFE7;
+  --color-stone: #E8E3D8;
+  --color-editorial: #FAF8F3;
+  --color-warm: #F4F0E8;
 
   --color-ink: #111318;
   --color-ink-secondary: #474b52;
-  --color-muted: #b9b8bb;
+  --color-muted: #A7A9B0;
 
   /* Soma gold — CTA surfaces only (hard rule 2) */
   --edge-gold: linear-gradient(135deg, rgba(242, 213, 130, 0.8), rgba(201, 145, 26, 0.28) 48%, rgba(139, 100, 16, 0.62));
-  --color-gold: #c9911a;
-  --color-gold-light: #f2d582;
-  --color-gold-deep: #8b6410;
+  --color-gold: #D9B65D;
+  --color-gold-light: #E2C777;
+  --color-gold-deep: #A97818;
 
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
-  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
 
   --radius-card: 14px;
 }
@@ -139,12 +146,12 @@ body {
  * ------------------------------------------------------------------ */
 @theme {
   /* The marketing/portal surface names, pointed at BINDU tokens. */
-  --color-obsidian: #0d0c11;
-  --color-obsidian-soft: #13121a;
-  --color-obsidian-raised: #1e1d26;
-  --color-hairline: #2a2933;
-  --color-ghost: #ffffff;
-  --color-ghost-muted: #d3d3d7;
+  --color-obsidian: #07080B;
+  --color-obsidian-soft: #0B0D12;
+  --color-obsidian-raised: #171B22;
+  --color-hairline: #24272E;
+  --color-ghost: #F4F0E8;
+  --color-ghost-muted: #A7A9B0;
 }
 
 /* One page container so every band lines up on the same 1240px rail. */
@@ -400,10 +407,10 @@ body {
      the raga stops, not to gold. Emerald was the old brand accent; it maps to raga-teal,
      the same hue family, because gold is reserved for CTAs. */
   --color-amber-200: #fff2a8;
-  --color-amber-300: #f2d582; /* raga-yellow */
+  --color-amber-300: #E2C777; /* raga-yellow */
   --color-amber-400: #e6c700;
   --color-emerald-200: #7effd9;
-  --color-emerald-300: #c9911a; /* raga-teal */
+  --color-emerald-300: #D9B65D; /* raga-teal */
   --color-emerald-400: #00c79a;
   --color-emerald-500: #00b289;
 }
@@ -608,17 +615,17 @@ body {
 .aurora-core {
   background: conic-gradient(
     from 200deg,
-    #8b6410 0deg,
-    #c9911a 46deg,
+    #A97818 0deg,
+    #D9B65D 46deg,
     #aaff00 86deg,
-    #f2d582 124deg,
-    #c9911a 156deg,
+    #E2C777 124deg,
+    #D9B65D 156deg,
     #ff2200 186deg,
-    /* the blues are compressed to a short transition arc: present, not dominant */ #8b6410 212deg,
+    /* the blues are compressed to a short transition arc: present, not dominant */ #A97818 212deg,
     #0055ff 226deg,
-    #c9911a 238deg,
-    #c9911a 252deg,
-    #8b6410 300deg
+    #D9B65D 238deg,
+    #D9B65D 252deg,
+    #A97818 300deg
   );
   /* Blur turns the cone into a bloom; the mask keeps the disc from ending on a hard edge. */
   filter: blur(58px) saturate(1.1);
@@ -1370,8 +1377,8 @@ textarea:focus {
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
-  color: #0d0c11;
-  background-image: linear-gradient(120deg, #f2d582 0%, #c9911a 52%, #8b6410 100%);
+  color: #07080B;
+  background-image: linear-gradient(120deg, #E2C777 0%, #D9B65D 52%, #A97818 100%);
   box-shadow:
     0 10px 30px -12px rgba(201, 145, 26, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
@@ -1449,16 +1456,16 @@ textarea:focus {
  * Canvas is black; the accent family stays gold; interface text is Inter.
  */
 :root {
-  --bindu-void: #0d0c11;
-  --bindu-void-1: #13121a;
-  --bindu-void-2: #17161d;
-  --bindu-void-3: #1e1d26;
-  --bindu-void-4: #26242f;
+  --bindu-void: #07080B;
+  --bindu-void-1: #0B0D12;
+  --bindu-void-2: #11141A;
+  --bindu-void-3: #171B22;
+  --bindu-void-4: #1F242C;
 
-  --bindu-shunya: #ffffff;
-  --bindu-text-primary: #ffffff;
-  --bindu-text-secondary: #b9b8bb;
-  --bindu-text-tertiary: #d3d3d7;
+  --bindu-shunya: #F4F0E8;
+  --bindu-text-primary: #F4F0E8;
+  --bindu-text-secondary: #A7A9B0;
+  --bindu-text-tertiary: #C9C5BB;
 
   --bindu-font-body: var(--font-sans);
   --bindu-font-display: var(--font-display);
@@ -1477,9 +1484,9 @@ textarea:focus {
  * and a 30px rise, which needs no dependency and inherits reduced-motion for free.
  */
 :root {
-  --glow-gold-1: linear-gradient(137deg, #f2d582 0%, #c9911a 52%, #8b6410 100%);
-  --glow-gold-2: linear-gradient(137deg, #fff1cf 0%, #e0b764 48%, #b8862b 100%);
-  --glow-gold-3: linear-gradient(137deg, #e8cf9a 0%, #b98c2a 50%, #6b4e0c 100%);
+  --glow-gold-1: linear-gradient(137deg, #E2C777 0%, #D9B65D 52%, #A97818 100%);
+  --glow-gold-2: linear-gradient(137deg, #F6EBD0 0%, #E2C777 48%, #C79B3A 100%);
+  --glow-gold-3: linear-gradient(137deg, #EFDCB4 0%, #C9A03A 50%, #8A6415 100%);
 }
 
 @keyframes glow-card-enter {
@@ -1730,7 +1737,7 @@ textarea:focus {
 .dayone-card__inner {
   border-radius: 18px;
   padding: 1.75rem 1.75rem 1.5rem;
-  background-color: #13121a;
+  background-color: #0B0D12;
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 45%);
 }
 
@@ -1783,7 +1790,7 @@ textarea:focus {
   max-width: 62ch;
   font-size: 13.5px;
   line-height: 1.7;
-  color: #b9b8bb;
+  color: #A7A9B0;
 }
 
 .dayone-card__foot {
@@ -1794,7 +1801,7 @@ textarea:focus {
   padding-top: 0.9rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 11.5px;
-  color: #d3d3d7;
+  color: #C9C5BB;
 }
 
 @supports (animation-timeline: view()) {
@@ -2038,7 +2045,7 @@ textarea:focus {
 }
 
 .cmp__row:hover [data-col='alt'] {
-  color: #d3d3d7;
+  color: #C9C5BB;
 }
 
 .cmp__row:hover .cmp__podcell::before {
@@ -2205,9 +2212,9 @@ textarea:focus {
  * overflow — the landing wrapper must stay overflow-visible for this band.
  */
 .ribbon-hero {
-  --rb-bg: #0d0c11;
+  --rb-bg: #07080B;
   --rb-ink: #ffffff;
-  --rb-mid: #b9b8bb;
+  --rb-mid: #A7A9B0;
   --rb-line: rgba(255, 255, 255, 0.14);
   position: relative;
   background: var(--rb-bg);
@@ -2329,9 +2336,9 @@ textarea:focus {
 }
 
 .ribbon-hero__acts a:hover {
-  background: #f2d582;
-  border-color: #f2d582;
-  color: #0d0c11;
+  background: #E2C777;
+  border-color: #E2C777;
+  color: #07080B;
 }
 
 .ribbon-hero__bot {
@@ -2369,7 +2376,7 @@ textarea:focus {
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #f2d582;
+  color: #E2C777;
   text-decoration: none;
 }
 
@@ -2578,7 +2585,7 @@ textarea:focus {
   flex-direction: column;
   padding: 24px;
   border-radius: 14px;
-  background-color: #17161d;
+  background-color: #11141A;
   /* the gradient edge is the outline here, so the flat border steps back to a
      whisper — it exists to keep the box honest, not to be seen */
   border: 1px solid rgba(255, 255, 255, 0.05);
@@ -2702,8 +2709,8 @@ textarea:focus {
   padding: 0 20px;
   height: 40px;
   border-radius: 99px;
-  background: linear-gradient(120deg, #f2d582, #c9911a);
-  color: #0d0c11;
+  background: linear-gradient(120deg, #E2C777, #D9B65D);
+  color: #07080B;
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -2770,8 +2777,8 @@ textarea:focus {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 82% at 50% 46%, rgba(13, 12, 17, 0.12) 0%, rgba(13, 12, 17, 0.55) 62%, rgba(13, 12, 17, 0.92) 100%),
-    linear-gradient(180deg, rgba(13, 12, 17, 0.62) 0%, rgba(13, 12, 17, 0.18) 36%, rgba(13, 12, 17, 0.86) 100%);
+    radial-gradient(120% 82% at 50% 46%, rgba(7, 8, 11, 0.12) 0%, rgba(7, 8, 11, 0.55) 62%, rgba(7, 8, 11, 0.92) 100%),
+    linear-gradient(180deg, rgba(7, 8, 11, 0.62) 0%, rgba(7, 8, 11, 0.18) 36%, rgba(7, 8, 11, 0.86) 100%);
 }
 
 @media (max-width: 900px) {
@@ -2792,9 +2799,9 @@ textarea:focus {
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    rgba(13, 12, 17, 0.82) 0%,
-    rgba(13, 12, 17, 0.55) 55%,
-    rgba(13, 12, 17, 0) 100%
+    rgba(7, 8, 11, 0.82) 0%,
+    rgba(7, 8, 11, 0.55) 55%,
+    rgba(7, 8, 11, 0) 100%
   );
   pointer-events: none;
 }
@@ -2811,9 +2818,9 @@ textarea:focus {
 .nova-hero {
   --nh-line: rgba(255, 255, 255, 0.1);
   --nh-dim: rgba(255, 255, 255, 0.56);
-  --nh-gold: #f2d582;
+  --nh-gold: #E2C777;
   position: relative;
-  background: #0d0c11;
+  background: #07080B;
   /* the nav sits above the canvas, so the band starts under it */
   padding-top: 0;
 }
@@ -2930,8 +2937,8 @@ textarea:focus {
   height: 42px;
   padding: 0 22px;
   border-radius: 99px;
-  background: linear-gradient(120deg, #f2d582, #c9911a);
-  color: #0d0c11;
+  background: linear-gradient(120deg, #E2C777, #D9B65D);
+  color: #07080B;
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -3208,7 +3215,7 @@ textarea:focus {
 }
 
 .nr__cell {
-  background: #0d0c11;
+  background: #07080B;
   padding: 34px 30px 38px;
 }
 
@@ -3344,8 +3351,8 @@ textarea:focus {
  * classes set backdrop-filter through a custom property that resolves to none in this build.
  */
 .nova-hero {
-  --p-glass-light: rgba(13, 12, 17, 0.55); /* void @55% — light tier */
-  --p-glass-dark: rgba(13, 12, 17, 0.82); /* void @82% — dark tier */
+  --p-glass-light: rgba(7, 8, 11, 0.55); /* void @55% — light tier */
+  --p-glass-dark: rgba(7, 8, 11, 0.82); /* void @82% — dark tier */
   --p-blur-light: 36px;
   --p-blur-dark: 22px;
   --p-hairline: rgba(255, 255, 255, 0.1);
@@ -3467,7 +3474,7 @@ textarea:focus {
 /* ---- the record cells: glass cards with the spectrum rim */
 .nr__cell {
   position: relative;
-  background: rgba(13, 12, 17, 0.94);
+  background: rgba(7, 8, 11, 0.94);
   -webkit-backdrop-filter: blur(var(--p-blur-dark)) saturate(1.5);
   backdrop-filter: blur(var(--p-blur-dark)) saturate(1.5);
   transition:
@@ -3564,7 +3571,7 @@ textarea:focus {
 }
 
 .nh__btn:not(.nh__btn--ghost) {
-  color: #0d0c11;
+  color: #07080B;
 }
 
 .nh__btn::after {
@@ -3781,13 +3788,13 @@ textarea:focus {
  * putting a panel behind it, which is the same trick a supplied plate gets. */
 .nh {
   background-image:
-    linear-gradient(90deg, rgba(13, 12, 17, 0.96) 0%, rgba(13, 12, 17, 0.88) 30%, rgba(13, 12, 17, 0) 60%),
+    linear-gradient(90deg, rgba(7, 8, 11, 0.96) 0%, rgba(7, 8, 11, 0.88) 30%, rgba(7, 8, 11, 0) 60%),
     radial-gradient(46vw 46vw at 88% 22%, rgba(201, 145, 26, 0.13), rgba(242, 213, 130, 0.04) 45%, transparent 68%);
 }
 
 .nr {
   background-image:
-    linear-gradient(90deg, rgba(13, 12, 17, 0.96) 0%, rgba(13, 12, 17, 0.9) 34%, rgba(13, 12, 17, 0) 66%),
+    linear-gradient(90deg, rgba(7, 8, 11, 0.96) 0%, rgba(7, 8, 11, 0.9) 34%, rgba(7, 8, 11, 0) 66%),
     radial-gradient(38vw 38vw at 6% 82%, rgba(201, 145, 26, 0.1), transparent 65%);
 }
 
@@ -3821,9 +3828,9 @@ textarea:focus {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(13, 12, 17, 0.18) 0%,
-    rgba(13, 12, 17, 0.42) 58%,
-    rgba(13, 12, 17, 0.94) 100%
+    rgba(7, 8, 11, 0.18) 0%,
+    rgba(7, 8, 11, 0.42) 58%,
+    rgba(7, 8, 11, 0.94) 100%
   );
   pointer-events: none;
 }
@@ -3847,7 +3854,7 @@ textarea:focus {
   place-items: center;
   background:
     radial-gradient(120% 150% at 22% 0%, rgba(242, 213, 130, 0.07), transparent 62%),
-    linear-gradient(160deg, #141319, #0d0c11);
+    linear-gradient(160deg, #141319, #07080B);
 }
 
 .pod-card__cover--empty span {
@@ -4073,11 +4080,12 @@ textarea:focus {
 }
 
 .ed-about {
-  border-bottom: 1px solid var(--color-border-hairline);
+  border-bottom: 1px solid var(--color-hairline);
   padding: 96px 0;
   background:
-    radial-gradient(60vw 40vw at 88% 12%, rgba(242, 213, 130, 0.05), transparent 62%),
-    #0d0c11;
+    radial-gradient(60vw 40vw at 88% 12%, rgba(217, 182, 93, 0.06), transparent 62%),
+    #07080B;
+  color: var(--color-ghost);
 }
 
 .ed-about__grid {
@@ -4100,15 +4108,15 @@ textarea:focus {
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.6vw, 3.1rem);
   line-height: 1.04;
-  letter-spacing: -0.03em;
-  color: #ffffff;
+  letter-spacing: -0.02em;
+  color: var(--color-ghost);
 }
 
 .ed-lede {
   margin: 20px 0 0;
   max-width: 52ch;
-  font-size: 14.5px;
-  line-height: 1.8;
+  font-size: 15px;
+  line-height: 1.75;
   color: var(--color-ghost-muted);
 }
 
@@ -4122,18 +4130,17 @@ textarea:focus {
 }
 
 .ed-pill {
-  border: 1px solid var(--color-border-hairline);
+  border: 1px solid var(--color-hairline);
   border-radius: 9999px;
   padding: 7px 14px;
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.66);
+  color: rgba(244, 240, 232, 0.7);
   background: rgba(255, 255, 255, 0.02);
 }
 
-/* the dark figure block, the way the reference sets its growth number */
 .ed-figures__card {
   position: relative;
   overflow: hidden;
@@ -4230,4 +4237,36 @@ textarea:focus {
   .ed-strip__plus {
     display: none;
   }
+}
+
+
+/* ------------------------------------------------------------------ spectrum accents
+ *
+ * The handoff allows the spectrum only as thin rules, orbital traces and selected-state edges.
+ * These are the three places it earns its keep: a hairline under the site header, the section
+ * rules, and the active state in the portal navigation.
+ */
+.site-spectrum {
+  height: 1px;
+  width: 100%;
+  background-image: var(--spectrum-line);
+  opacity: 0.85;
+}
+
+.section-spectrum {
+  height: 1px;
+  width: 100%;
+  background-image: var(--spectrum-line);
+  opacity: 0.5;
+}
+
+.portal-nav-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background-image: var(--spectrum-line);
 }

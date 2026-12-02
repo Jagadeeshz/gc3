@@ -29,8 +29,8 @@ const ROLE_LABEL: Record<string, string> = {
 };
 
 const STATUS_TONE: Record<string, string> = {
-  ACTIVE: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]',
-  INVITED: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]',
+  ACTIVE: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]',
+  INVITED: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]',
   REVOKED: 'border-red-400/35 bg-red-400/10 text-red-300',
 };
 

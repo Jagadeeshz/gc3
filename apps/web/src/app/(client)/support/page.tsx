@@ -259,7 +259,7 @@ export default function SupportPage() {
                       <span
                         className={`shrink-0 rounded-full border px-1.5 py-0.5 font-mono text-[9px] uppercase ${
                           requestStatusTone(request.status) === 'positive'
-                            ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]'
+                            ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]'
                             : requestStatusTone(request.status) === 'critical'
                               ? 'border-red-400/35 bg-red-400/10 text-red-300'
                               : 'border-white/15 bg-white/5 text-ghost-muted'

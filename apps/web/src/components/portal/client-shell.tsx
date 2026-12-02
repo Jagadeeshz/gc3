@@ -172,7 +172,7 @@ export function ClientShell({ children }: { readonly children: ReactNode }) {
           aria-expanded={switcherOpen}
           className="flex w-full items-center gap-2.5 rounded-[8px] border border-[color:var(--bindu-surface-border)] bg-[var(--bindu-void-2)] px-3 py-2.5 text-left transition-colors hover:border-[color:var(--color-gold-light)]"
         >
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--color-gold-light)] text-[#0d0c11]">
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--color-gold-light)] text-[#07080B]">
             <Building2 aria-hidden className="size-4" strokeWidth={1.9} />
           </span>
           <span className="min-w-0 flex-1">
@@ -228,7 +228,7 @@ export function ClientShell({ children }: { readonly children: ReactNode }) {
                   onClick={() => changeMode(option)}
                   className={`rounded-lg px-2 py-1.5 text-[11px] font-medium transition-all ${
                     selected
-                      ? 'bg-[var(--color-gold-light)] text-[#0d0c11] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+                      ? 'bg-[var(--color-gold-light)] text-[#07080B] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
                       : 'text-ghost-muted hover:text-ghost-muted'
                   }`}
                 >
@@ -243,7 +243,7 @@ export function ClientShell({ children }: { readonly children: ReactNode }) {
       {/* role-aware primary action */}
       <Link
         href={primaryAction.href}
-        className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-[#8B6410]/60 btn-gold px-3 py-2.5 text-[12.5px] font-semibold transition-colors"
+        className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-[#A97818]/60 btn-gold px-3 py-2.5 text-[12.5px] font-semibold transition-colors"
       >
         <ActionIcon aria-hidden className="size-4" strokeWidth={2.1} />
         {primaryAction.label}
@@ -275,7 +275,7 @@ export function ClientShell({ children }: { readonly children: ReactNode }) {
                       {active ? (
                         <span
                           aria-hidden
-                          className="absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-[var(--color-gold-light)]"
+                          className="absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full [background-image:var(--spectrum-line)]"
                         />
                       ) : null}
                       <Icon
@@ -328,7 +328,7 @@ export function ClientShell({ children }: { readonly children: ReactNode }) {
       {/* person */}
       <div className="rounded-[8px] border border-[color:var(--bindu-surface-border)] bg-[var(--bindu-void-2)] p-2.5">
         <div className="flex items-center gap-2.5">
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[linear-gradient(140deg,#f2d582,#c9911a)] font-mono text-[10px] font-bold">
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[linear-gradient(140deg,#E2C777,#D9B65D)] font-mono text-[10px] font-bold">
             {initials}
           </span>
           <span className="min-w-0 flex-1">

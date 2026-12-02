@@ -95,13 +95,13 @@ export function LandingStage() {
       const rc = ringCanvas.getContext('2d');
       if (rc) {
         const g = rc.createConicGradient(3.49, 256, 256);
-        g.addColorStop(0.0, '#f2d582');
-        g.addColorStop(0.18, '#c9911a');
-        g.addColorStop(0.34, '#8b6410');
-        g.addColorStop(0.5, '#f2d582');
-        g.addColorStop(0.66, '#8b6410');
-        g.addColorStop(0.82, '#c9911a');
-        g.addColorStop(1.0, '#f2d582');
+        g.addColorStop(0.0, '#E2C777');
+        g.addColorStop(0.18, '#D9B65D');
+        g.addColorStop(0.34, '#A97818');
+        g.addColorStop(0.5, '#E2C777');
+        g.addColorStop(0.66, '#A97818');
+        g.addColorStop(0.82, '#D9B65D');
+        g.addColorStop(1.0, '#E2C777');
         rc.fillStyle = g;
         rc.fillRect(0, 0, 512, 512);
       }
@@ -129,7 +129,7 @@ export function LandingStage() {
         fx.fillRect(0, 0, 512, 512);
         fx.shadowColor = 'rgba(242,213,130,0.9)';
         fx.shadowBlur = 18;
-        fx.fillStyle = '#f2d582';
+        fx.fillStyle = '#E2C777';
 
         if (!quote) {
           const eye = (cx: number, cy: number) => {

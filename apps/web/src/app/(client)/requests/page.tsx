@@ -77,7 +77,7 @@ export default function RequestsPage() {
         </div>
         <Link
           href="/requests/new"
-          className="inline-flex min-h-11 items-center gap-2 rounded-[12px] border border-[#8B6410]/60 btn-gold px-4 py-2.5 text-sm font-medium text-ink hover:brightness-105"
+          className="inline-flex min-h-11 items-center gap-2 rounded-[12px] border border-[#A97818]/60 btn-gold px-4 py-2.5 text-sm font-medium text-ink hover:brightness-105"
         >
           ＋ Create new
         </Link>
@@ -92,7 +92,7 @@ export default function RequestsPage() {
             className={[
               'min-h-9 rounded-lg border px-3 py-1.5 text-xs transition-colors',
               filter === tab.key
-                ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]'
+                ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]'
                 : 'border-white/10 bg-white/[0.03] text-ghost-muted hover:text-ghost',
             ].join(' ')}
           >

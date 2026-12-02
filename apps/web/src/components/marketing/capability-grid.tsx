@@ -108,7 +108,7 @@ export function CapabilityGrid({
             className="pointer-events-none absolute inset-0 -z-10"
             style={{
               background:
-                'linear-gradient(180deg, #0d0c11 0%, rgba(13,12,17,0.55) 22%, rgba(13,12,17,0.62) 72%, #0d0c11 100%)',
+                'linear-gradient(180deg, #07080B 0%, rgba(7,8,11,0.55) 22%, rgba(7,8,11,0.62) 72%, #07080B 100%)',
             }}
           />
         </>

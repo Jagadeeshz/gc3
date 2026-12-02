@@ -24,7 +24,7 @@ export function GridBackground() {
       <div className="site-wash site-wash--graphite absolute -bottom-[28%] -right-[16%] size-[62vw] rounded-full [animation-delay:-14s]" />
 
       {/* Vignette so the grid fades at the edges rather than stopping at them. */}
-      <div className="absolute inset-0 [background:radial-gradient(120%_90%_at_50%_0%,transparent_35%,rgba(13,12,17,0.65)_100%)]" />
+      <div className="absolute inset-0 [background:radial-gradient(120%_90%_at_50%_0%,transparent_35%,rgba(7,8,11,0.65)_100%)]" />
     </div>
   );
 }

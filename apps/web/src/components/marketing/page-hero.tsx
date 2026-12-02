@@ -53,12 +53,12 @@ export function PageHero({
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(90deg, #0d0c11 0%, rgba(13,12,17,0.94) 30%, rgba(13,12,17,0.6) 58%, rgba(13,12,17,0.35) 100%)',
+                  'linear-gradient(90deg, #07080B 0%, rgba(7,8,11,0.94) 30%, rgba(7,8,11,0.6) 58%, rgba(7,8,11,0.35) 100%)',
               }}
             />
             <div
               className="absolute inset-x-0 bottom-0 h-40"
-              style={{ background: 'linear-gradient(180deg, transparent, #0d0c11)' }}
+              style={{ background: 'linear-gradient(180deg, transparent, #07080B)' }}
             />
           </>
         ) : (

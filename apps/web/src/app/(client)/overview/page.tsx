@@ -70,8 +70,8 @@ import {
  */
 
 const TONE: Record<string, string> = {
-  positive: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]',
-  warning: 'border-[color:var(--color-gold)] bg-[var(--color-gold)] text-[#0d0c11]',
+  positive: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]',
+  warning: 'border-[color:var(--color-gold)] bg-[var(--color-gold)] text-[#07080B]',
   danger: 'border-red-400/35 bg-red-400/10 text-red-300',
   neutral: 'border-white/12 bg-white/[0.04] text-ghost-muted',
   gold: 'border-gold/35 bg-gold/10 text-gold-light',
@@ -129,7 +129,7 @@ function MeterRow({ meter }: { readonly meter: UsageMeterSnapshot }) {
               ? 'bg-red-400'
               : meter.state === 'WARNING'
                 ? 'bg-[var(--color-gold)]'
-                : 'bg-[linear-gradient(90deg,#8b6410,#f2d582)]'
+                : 'bg-[linear-gradient(90deg,#A97818,#E2C777)]'
           }`}
           style={{ width: `${width}%` }}
         />
@@ -559,7 +559,7 @@ function TeamPermissions({
         {workspace.membership.map((member) => (
           <li key={member.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[linear-gradient(140deg,#f2d582,#c9911a)] font-mono text-[10px] font-bold text-[color:var(--bindu-void)]">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[linear-gradient(140deg,#E2C777,#D9B65D)] font-mono text-[10px] font-bold text-[color:var(--bindu-void)]">
                 {member.user.fullName.split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase()}
               </span>
               <div className="min-w-0">

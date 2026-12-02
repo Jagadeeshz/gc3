@@ -162,8 +162,8 @@ function DataTable<T>({
 
 function Chip({ text, tone }: { readonly text: string; readonly tone: 'ok' | 'warn' | 'bad' | 'muted' }) {
   const cls = {
-    ok: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]',
-    warn: 'border-[color:var(--color-gold)] bg-[var(--color-gold)] text-[#0d0c11]',
+    ok: 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]',
+    warn: 'border-[color:var(--color-gold)] bg-[var(--color-gold)] text-[#07080B]',
     bad: 'border-red-400/30 bg-red-400/10 text-red-300',
     muted: 'border-[rgba(255,255,255,0.10)] bg-white/[0.03] text-ghost-muted',
   }[tone];

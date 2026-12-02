@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, DM_Mono, DM_Sans } from 'next/font/google';
+import { IBM_Plex_Mono, Plus_Jakarta_Sans, Source_Serif_4 } from 'next/font/google';
 import { SessionProvider } from '@/lib/session-context';
 import './globals.css';
 import { GridBackground } from '@/components/site/grid-background';
@@ -11,24 +11,28 @@ import { GridBackground } from '@/components/site/grid-background';
  * 600 strong). Mono: DM Mono 400/500. Weight is the only variable in this
  * system, so the families do not get substituted.
  */
-const cormorant = Cormorant_Garamond({
+
+
+
+const sourceSerif = Source_Serif_4({
   subsets: ['latin'],
   weight: ['600', '700'],
-  variable: '--font-cormorant',
+  style: ['normal', 'italic'],
+  variable: '--font-source-serif',
   display: 'swap',
 });
 
-const dmSans = DM_Sans({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-dm-sans',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
-const dmMono = DM_Mono({
+const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
-  variable: '--font-dm-mono',
+  variable: '--font-plex-mono',
   display: 'swap',
 });
 
@@ -40,13 +44,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0d0c11',
+  themeColor: '#07080B',
   colorScheme: 'dark',
 };
 
 export default function RootLayout({ children }: { readonly children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${dmSans.variable} ${dmMono.variable}`}>
+    <html lang="en" className={`${sourceSerif.variable} ${jakarta.variable} ${plexMono.variable}`}>
       <body className="min-h-dvh bg-void font-sans text-warm antialiased">
         {/* One fixed layer for the whole site: the architectural grid the surfaces sit on. */}
         <GridBackground />

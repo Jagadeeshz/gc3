@@ -266,11 +266,11 @@ export default function SubscriptionPage() {
                       className={[
                         'rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em]',
                         invoiceStatusTone(invoice.status) === 'positive'
-                          ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]'
+                          ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]'
                           : invoiceStatusTone(invoice.status) === 'critical'
                             ? 'border-red-400/35 bg-red-400/10 text-red-300'
                             : invoiceStatusTone(invoice.status) === 'gold'
-                              ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]'
+                              ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]'
                               : 'border-white/15 bg-white/5 text-ghost-muted',
                       ].join(' ')}
                     >

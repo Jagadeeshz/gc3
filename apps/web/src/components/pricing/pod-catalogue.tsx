@@ -88,8 +88,8 @@ export function PodCard({
       className={[
         'relative flex h-full flex-col justify-between gap-4 rounded-[14px] border p-5 transition-colors',
         current
-          ? 'border-[color:var(--color-gold-light)] bg-[#13121a] b-surface shadow-[0_0_0_1px_rgba(16,185,129,0.18),0_0_32px_-16px_rgba(16,185,129,0.6)]'
-          : 'border-[rgba(255,255,255,0.10)] bg-[#13121a] b-surface hover:border-[color:var(--color-gold-light)]',
+          ? 'border-[color:var(--color-gold-light)] bg-[#0B0D12] b-surface shadow-[0_0_0_1px_rgba(16,185,129,0.18),0_0_32px_-16px_rgba(16,185,129,0.6)]'
+          : 'border-[rgba(255,255,255,0.10)] bg-[#0B0D12] b-surface hover:border-[color:var(--color-gold-light)]',
       ].join(' ')}
     >
       {current ? (
@@ -268,7 +268,7 @@ export function PodCatalogue({
             <div
               role="tablist"
               aria-label="Price metric"
-              className="inline-flex rounded-lg border border-[rgba(255,255,255,0.10)] bg-[#13121a] b-surface p-0.5"
+              className="inline-flex rounded-lg border border-[rgba(255,255,255,0.10)] bg-[#0B0D12] b-surface p-0.5"
             >
               {(
                 [
@@ -287,7 +287,7 @@ export function PodCatalogue({
                     onClick={() => setMetricMode(option.key)}
                     className={`rounded-[6px] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
                       active
-                        ? 'bg-[var(--color-gold-light)] text-[#0d0c11]'
+                        ? 'bg-[var(--color-gold-light)] text-[#07080B]'
                         : 'text-ghost-muted hover:text-ghost-muted'
                     }`}
                   >
@@ -310,7 +310,7 @@ export function PodCatalogue({
 
       <PodGrid pods={compact ? pods.slice(0, 3) : pods} currentCodes={currentCodes} />
 
-      <div className="flex flex-wrap items-start gap-2 rounded-[10px] border border-[rgba(255,255,255,0.10)] bg-[#13121a] b-surface/60 b-surface px-3.5 py-3">
+      <div className="flex flex-wrap items-start gap-2 rounded-[10px] border border-[rgba(255,255,255,0.10)] bg-[#0B0D12] b-surface/60 b-surface px-3.5 py-3">
         <Users aria-hidden className="mt-0.5 size-3.5 shrink-0 text-[color:var(--color-gold-light)]" strokeWidth={1.75} />
         <p className="text-[11px] leading-relaxed text-ghost-muted">
           <span className="text-ghost">Stacking.</span> Pods stack upward: Growth carries the
@@ -350,7 +350,7 @@ export function PodPriceStrip({ token }: { readonly token?: string | null }) {
       {pods.map((pod) => (
         <span
           key={pod.code}
-          className="inline-flex items-baseline gap-1.5 rounded-full border border-[rgba(255,255,255,0.10)] bg-[#13121a] b-surface px-2.5 py-1 font-mono text-[10px] text-ghost-muted"
+          className="inline-flex items-baseline gap-1.5 rounded-full border border-[rgba(255,255,255,0.10)] bg-[#0B0D12] b-surface px-2.5 py-1 font-mono text-[10px] text-ghost-muted"
         >
           {pod.name}
           <span className="tabular-nums text-[color:var(--color-gold-light)]">

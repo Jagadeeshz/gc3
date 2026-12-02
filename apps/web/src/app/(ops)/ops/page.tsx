@@ -127,9 +127,9 @@ export default function OpsPage() {
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] ${
                 active.backing === 'live'
-                  ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]'
+                  ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]'
                   : active.backing === 'partial'
-                    ? 'border-[color:var(--color-gold)] bg-[var(--color-gold)] text-[#0d0c11]'
+                    ? 'border-[color:var(--color-gold)] bg-[var(--color-gold)] text-[#07080B]'
                     : 'border-red-400/25 bg-red-400/[0.07] text-red-300'
               }`}
             >
@@ -168,7 +168,7 @@ export default function OpsPage() {
                 className={[
                   'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12px] transition-colors',
                   isActive
-                    ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#0d0c11]'
+                    ? 'border-[color:var(--color-gold-light)] bg-[var(--color-gold-light)] text-[#07080B]'
                     : 'border-transparent text-ghost-muted hover:bg-white/[0.04] hover:text-ghost',
                 ].join(' ')}
               >
