@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
-import { BarChart3, Building2, ClipboardList, Gauge, LayoutDashboard, LogOut, Receipt } from 'lucide-react';
+import { BarChart3, Building2, ClipboardList, Gauge, LayoutDashboard, Layers, LogOut, Receipt } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { activeRoles } from '../../lib/session';
 import { useSession } from '../../lib/session-context';
@@ -38,7 +38,7 @@ interface NavItem {
   readonly label: string;
   readonly icon: LucideIcon;
   /** Omitted means "always show"; otherwise the entry is permission-gated. */
-  readonly gate?: 'finance' | 'ops';
+  readonly gate?: 'finance' | 'ops' | 'onboarding';
 }
 
 /** Client workspace navigation — the three pages a client actually uses. */
@@ -54,6 +54,7 @@ const OPS_NAV: readonly NavItem[] = [
   // role's own business — the page resolves persona from the role, and the API
   // refuses any board the role may not read.
   { href: '/ops', label: 'Operations', icon: Gauge },
+  { href: '/ops/onboarding', label: 'Client desk', icon: Layers, gate: 'onboarding' },
   { href: '/ops/analytics', label: 'Analytics', icon: BarChart3, gate: 'ops' },
   { href: '/ops/billing', label: 'Finance', icon: Receipt, gate: 'finance' },
 ];
@@ -84,6 +85,19 @@ const FINANCE_ROLES: readonly string[] = [
  * managers run delivery, finance and management read it, and a specialist — who
  * has no ops:read — lands on their own workspace instead.
  */
+/**
+ * Who may open the client desk from the console.
+ *
+ * Mirrors `onboarding:manage` on the server: the roles that own a client through onboarding.
+ * A specialist does the work, not the intake, and finance does not write snapshots.
+ */
+const ONBOARDING_ROLES: readonly string[] = [
+  'PLATFORM_ADMIN',
+  'OPERATIONS_MANAGER',
+  'POD_MANAGER',
+  'MANAGEMENT',
+];
+
 const OPS_ROLES: readonly string[] = [
   'PLATFORM_ADMIN',
   'OPERATIONS_MANAGER',
@@ -159,7 +173,7 @@ export function PortalShell({
       return true;
     }
 
-    const pool = item.gate === 'ops' ? OPS_ROLES : FINANCE_ROLES;
+    const pool = item.gate === 'ops' ? OPS_ROLES : item.gate === 'onboarding' ? ONBOARDING_ROLES : FINANCE_ROLES;
 
     return (
       (session.actor.platformRole !== null && pool.includes(session.actor.platformRole)) ||

@@ -219,6 +219,7 @@ export type Permission =
   | 'finance:read'
   | 'finance:manage'
   | 'ops:read'
+  | 'onboarding:manage'
   | 'directory:read'
   | 'security:read';
 
@@ -1129,3 +1130,5 @@ export interface AuditLogEntry {
 }
 
 export interface AuditLogPage extends Paginated<AuditLogEntry> {}
+
+export * from './onboarding';

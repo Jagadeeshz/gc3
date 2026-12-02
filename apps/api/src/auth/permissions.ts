@@ -40,6 +40,7 @@ const ALL_PERMISSIONS: readonly Permission[] = [
   'ops:read',
   'directory:read',
   'security:read',
+  'onboarding:manage',
 ];
 
 /**
@@ -78,6 +79,7 @@ export const STAFF_ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = 
     'ops:read',
     'directory:read',
     'security:read',
+    'onboarding:manage',
   ],
   // Owns the client relationship; read-only over membership and delivery output.
   ACCOUNT_MANAGER: [
@@ -118,6 +120,7 @@ export const STAFF_ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = 
     'task:manage',
     'ops:read',
     'directory:read',
+    'onboarding:manage',
   ],
   // Production team member: does the work, cannot move the workflow alone.
   SPECIALIST: [
@@ -184,6 +187,7 @@ export const STAFF_ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = 
     'ops:read',
     'directory:read',
     'security:read',
+    'onboarding:manage',
   ],
 };
 

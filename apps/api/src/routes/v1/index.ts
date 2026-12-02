@@ -10,6 +10,7 @@ import { demoRequestsRouter } from './demo-requests';
 import { invoicesRouter } from './invoices';
 import { notificationsRouter } from './notifications';
 import { opsRouter } from './ops';
+import { onboardingRouter } from './onboarding';
 import { organizationsRouter } from './organizations';
 import { podsRouter } from './pods';
 import { pricingRouter } from './pricing';
@@ -120,6 +121,8 @@ v1Router.use('/auth', authRouter);
  * Tenant-scoped domain routers. Each router owns its own guard chain, so the
  * version prefix and the isolation rules are applied in exactly one place.
  */
+v1Router.use('/onboarding', onboardingRouter);
+
 v1Router.use('/organizations', organizationsRouter);
 
 /** Phase 2: client portal work items, tenant-scoped end to end. */

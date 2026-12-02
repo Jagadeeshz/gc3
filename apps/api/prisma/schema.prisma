@@ -140,33 +140,34 @@ model Organization {
   updatedAt DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
   deletedAt DateTime?          @map("deleted_at") @db.Timestamptz(3)
 
-  memberships Membership[]
-  auditEvents AuditEvent[]
-  notifications NotificationDelivery[]
-  serviceCategories ServiceCategory[]
-  serviceRequests ServiceRequest[]
-  requestComments RequestComment[]
-  deliverables Deliverable[]
+  memberships         Membership[]
+  auditEvents         AuditEvent[]
+  notifications       NotificationDelivery[]
+  serviceCategories   ServiceCategory[]
+  serviceRequests     ServiceRequest[]
+  requestComments     RequestComment[]
+  deliverables        Deliverable[]
   deliverableVersions DeliverableVersion[]
-  pods Pod[]
-  podMembers PodMember[]
-  tasks Task[]
-  subscription      OrganizationSubscription?
-  invoices          Invoice[]
-  invoiceLineItems  InvoiceLineItem[]
-  usageMeters       UsageMeter[]
+  pods                Pod[]
+  podMembers          PodMember[]
+  tasks               Task[]
+  subscription        OrganizationSubscription?
+  onboarding          OnboardingProfile?
+  invoices            Invoice[]
+  invoiceLineItems    InvoiceLineItem[]
+  usageMeters         UsageMeter[]
+  demoRequests        DemoRequest[]
 
   @@index([status])
-  demoRequests        DemoRequest[]
   @@index([createdAt])
   @@map("organizations")
 }
 
 model User {
-  id         String     @id @default(uuid()) @db.Uuid
-  email      String     @unique @db.VarChar(254)
-  fullName   String     @map("full_name") @db.VarChar(120)
-  status     UserStatus @default(INVITED)
+  id       String     @id @default(uuid()) @db.Uuid
+  email    String     @unique @db.VarChar(254)
+  fullName String     @map("full_name") @db.VarChar(120)
+  status   UserStatus @default(INVITED)
 
   /// scrypt digest. Null for invited users who have not yet set a password —
   /// such a user cannot authenticate at all.
@@ -176,25 +177,25 @@ model User {
   platformRole StaffRole? @map("platform_role")
 
   lastSeenAt DateTime? @map("last_seen_at") @db.Timestamptz(3)
-  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt  DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
-  deletedAt  DateTime?  @map("deleted_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt  DateTime? @map("deleted_at") @db.Timestamptz(3)
 
-  memberships Membership[]
+  memberships   Membership[]
   notifications NotificationDelivery[]
 
-  requestsRequested  ServiceRequest[]  @relation("ServiceRequestRequester")
-  requestsAssigned   ServiceRequest[]  @relation("ServiceRequestAssignee")
-  requestComments    RequestComment[]  @relation("RequestCommentAuthor")
-  deliverablesApproved Deliverable[]   @relation("DeliverableApprover")
-  deliverablesCreated  Deliverable[]   @relation("DeliverableCreator")
+  requestsRequested    ServiceRequest[]     @relation("ServiceRequestRequester")
+  requestsAssigned     ServiceRequest[]     @relation("ServiceRequestAssignee")
+  requestComments      RequestComment[]     @relation("RequestCommentAuthor")
+  deliverablesApproved Deliverable[]        @relation("DeliverableApprover")
+  deliverablesCreated  Deliverable[]        @relation("DeliverableCreator")
   deliverableVersions  DeliverableVersion[] @relation("DeliverableVersionAuthor")
-  podsLed              Pod[]             @relation("PodLead")
-  podMemberships       PodMember[]       @relation("PodMemberUser")
-  tasksAssigned        Task[]            @relation("TaskAssignee")
-  tasksCreated         Task[]            @relation("TaskCreator")
-  invoicesPaid         Invoice[]         @relation("InvoicePaidBy")
-  invoicesCreated      Invoice[]         @relation("InvoiceCreatedBy")
+  podsLed              Pod[]                @relation("PodLead")
+  podMemberships       PodMember[]          @relation("PodMemberUser")
+  tasksAssigned        Task[]               @relation("TaskAssignee")
+  tasksCreated         Task[]               @relation("TaskCreator")
+  invoicesPaid         Invoice[]            @relation("InvoicePaidBy")
+  invoicesCreated      Invoice[]            @relation("InvoiceCreatedBy")
 
   @@index([status])
   @@index([platformRole])
@@ -262,32 +263,32 @@ model AuditEvent {
 /// someone about it — including failures, which is the part that silently
 /// disappears in most systems.
 model NotificationDelivery {
-  id             String             @id @default(uuid()) @db.Uuid
-  organizationId String             @map("organization_id") @db.Uuid
+  id                   String             @id @default(uuid()) @db.Uuid
+  organizationId       String             @map("organization_id") @db.Uuid
   /// Null for event notifications, which go to a person, not a membership row.
-  membershipId   String?            @map("membership_id") @db.Uuid
-  userId         String             @map("user_id") @db.Uuid
-  kind           NotificationKind
+  membershipId         String?            @map("membership_id") @db.Uuid
+  userId               String             @map("user_id") @db.Uuid
+  kind                 NotificationKind
   /// Event subjects — what makes an event email rebuildable on retry.
-  subjectRequestId     String?      @map("subject_request_id") @db.Uuid
-  subjectDeliverableId String?      @map("subject_deliverable_id") @db.Uuid
-  channel        String             @default("email") @db.VarChar(20)
-  driver         String             @db.VarChar(40)
-  status         NotificationStatus
-  recipient      String             @db.VarChar(254)
-  messageId      String?            @map("message_id") @db.VarChar(120)
+  subjectRequestId     String?            @map("subject_request_id") @db.Uuid
+  subjectDeliverableId String?            @map("subject_deliverable_id") @db.Uuid
+  channel              String             @default("email") @db.VarChar(20)
+  driver               String             @db.VarChar(40)
+  status               NotificationStatus
+  recipient            String             @db.VarChar(254)
+  messageId            String?            @map("message_id") @db.VarChar(120)
   /// Provider or transport error, truncated to keep the row compact.
-  error          String?            @db.VarChar(500)
+  error                String?            @db.VarChar(500)
   /// 1 for the original attempt, incrementing per retry in the chain.
-  attempt        Int                @default(1)
+  attempt              Int                @default(1)
   /// Set while a failed attempt is still scheduled for another try.
-  nextAttemptAt  DateTime?          @map("next_attempt_at") @db.Timestamptz(3)
-  lastAttemptAt  DateTime?          @map("last_attempt_at") @db.Timestamptz(3)
-  createdAt      DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  nextAttemptAt        DateTime?          @map("next_attempt_at") @db.Timestamptz(3)
+  lastAttemptAt        DateTime?          @map("last_attempt_at") @db.Timestamptz(3)
+  createdAt            DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
 
-  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  membership   Membership?  @relation(fields: [membershipId], references: [id], onDelete: Cascade)
-  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization       Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  membership         Membership?     @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  user               User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   subjectRequest     ServiceRequest? @relation("NotificationSubjectRequest", fields: [subjectRequestId], references: [id], onDelete: SetNull)
   subjectDeliverable Deliverable?    @relation("NotificationSubjectDeliverable", fields: [subjectDeliverableId], references: [id], onDelete: SetNull)
 
@@ -310,18 +311,18 @@ model NotificationDelivery {
 
 /// A service a tenant can request work under (Development Brief §6.2).
 model ServiceCategory {
-  id             String    @id @default(uuid()) @db.Uuid
-  organizationId String    @map("organization_id") @db.Uuid
-  name           String    @db.VarChar(120)
-  slug           String    @db.VarChar(60)
-  description    String?                 @db.VarChar(500)
-  isActive       Boolean                 @default(true) @map("is_active")
+  id               String    @id @default(uuid()) @db.Uuid
+  organizationId   String    @map("organization_id") @db.Uuid
+  name             String    @db.VarChar(120)
+  slug             String    @db.VarChar(60)
+  description      String?   @db.VarChar(500)
+  isActive         Boolean   @default(true) @map("is_active")
   /// Service-specific delivery commitment in hours. Null falls back to the
   /// priority default in lib/sla.ts.
-  slaDeliveryHours Int?                  @map("sla_delivery_hours")
-  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
-  deletedAt      DateTime? @map("deleted_at") @db.Timestamptz(3)
+  slaDeliveryHours Int?      @map("sla_delivery_hours")
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt        DateTime? @map("deleted_at") @db.Timestamptz(3)
 
   organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   requests     ServiceRequest[]
@@ -333,39 +334,39 @@ model ServiceCategory {
 
 /// A client request for work (Development Brief §5.2, §9).
 model ServiceRequest {
-  id             String                  @id @default(uuid()) @db.Uuid
-  organizationId String                  @map("organization_id") @db.Uuid
+  id              String                 @id @default(uuid()) @db.Uuid
+  organizationId  String                 @map("organization_id") @db.Uuid
   /// Human-facing reference, unique per tenant: REQ-3F2A91BC.
-  reference      String                  @db.VarChar(24)
-  categoryId     String?                 @map("category_id") @db.Uuid
-  title          String                  @db.VarChar(200)
-  description    String                  @db.Text
-  status         ServiceRequestStatus    @default(DRAFT)
-  priority       ServiceRequestPriority  @default(NORMAL)
-  requesterId    String                  @map("requester_id") @db.Uuid
-  assigneeId     String?                 @map("assignee_id") @db.Uuid
-  podId          String?                 @map("pod_id") @db.Uuid
-  dueAt          DateTime?               @map("due_at") @db.Timestamptz(3)
+  reference       String                 @db.VarChar(24)
+  categoryId      String?                @map("category_id") @db.Uuid
+  title           String                 @db.VarChar(200)
+  description     String                 @db.Text
+  status          ServiceRequestStatus   @default(DRAFT)
+  priority        ServiceRequestPriority @default(NORMAL)
+  requesterId     String                 @map("requester_id") @db.Uuid
+  assigneeId      String?                @map("assignee_id") @db.Uuid
+  podId           String?                @map("pod_id") @db.Uuid
+  dueAt           DateTime?              @map("due_at") @db.Timestamptz(3)
   /// Materialised SLA commitment: createdAt + the service or priority hours.
-  slaTargetAt    DateTime?               @map("sla_target_at") @db.Timestamptz(3)
+  slaTargetAt     DateTime?              @map("sla_target_at") @db.Timestamptz(3)
   /// Last risk state an alert was sent for, so a sweep does not repeat itself.
   slaAlertedState String?                @map("sla_alerted_state") @db.VarChar(20)
-  slaAlertedAt   DateTime?               @map("sla_alerted_at") @db.Timestamptz(3)
-  submittedAt    DateTime?               @map("submitted_at") @db.Timestamptz(3)
-  closedAt       DateTime?               @map("closed_at") @db.Timestamptz(3)
-  createdAt      DateTime                @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt      DateTime                @updatedAt @map("updated_at") @db.Timestamptz(3)
-  deletedAt      DateTime?               @map("deleted_at") @db.Timestamptz(3)
+  slaAlertedAt    DateTime?              @map("sla_alerted_at") @db.Timestamptz(3)
+  submittedAt     DateTime?              @map("submitted_at") @db.Timestamptz(3)
+  closedAt        DateTime?              @map("closed_at") @db.Timestamptz(3)
+  createdAt       DateTime               @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime               @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt       DateTime?              @map("deleted_at") @db.Timestamptz(3)
 
-  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  category     ServiceCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
-  requester    User             @relation("ServiceRequestRequester", fields: [requesterId], references: [id], onDelete: Restrict)
-  assignee     User?            @relation("ServiceRequestAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
-  pod          Pod?             @relation(fields: [podId], references: [id], onDelete: SetNull)
+  organization  Organization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  category      ServiceCategory?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  requester     User                   @relation("ServiceRequestRequester", fields: [requesterId], references: [id], onDelete: Restrict)
+  assignee      User?                  @relation("ServiceRequestAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  pod           Pod?                   @relation(fields: [podId], references: [id], onDelete: SetNull)
   notifications NotificationDelivery[] @relation("NotificationSubjectRequest")
-  comments     RequestComment[]
-  deliverables Deliverable[]
-  tasks        Task[]
+  comments      RequestComment[]
+  deliverables  Deliverable[]
+  tasks         Task[]
 
   @@unique([organizationId, reference])
   @@index([organizationId, status])
@@ -418,12 +419,12 @@ model Deliverable {
   updatedAt      DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
   deletedAt      DateTime?         @map("deleted_at") @db.Timestamptz(3)
 
-  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  request      ServiceRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
-  createdBy    User?           @relation("DeliverableCreator", fields: [createdById], references: [id], onDelete: SetNull)
-  approvedBy   User?           @relation("DeliverableApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+  organization  Organization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  request       ServiceRequest?        @relation(fields: [requestId], references: [id], onDelete: SetNull)
+  createdBy     User?                  @relation("DeliverableCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  approvedBy    User?                  @relation("DeliverableApprover", fields: [approvedById], references: [id], onDelete: SetNull)
   notifications NotificationDelivery[] @relation("NotificationSubjectDeliverable")
-  versions     DeliverableVersion[]
+  versions      DeliverableVersion[]
 
   @@index([organizationId, status])
   @@index([organizationId, createdAt])
@@ -503,8 +504,8 @@ model Pod {
   updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
   deletedAt      DateTime? @map("deleted_at") @db.Timestamptz(3)
 
-  organization Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  lead         User?         @relation("PodLead", fields: [leadId], references: [id], onDelete: SetNull)
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  lead         User?            @relation("PodLead", fields: [leadId], references: [id], onDelete: SetNull)
   members      PodMember[]
   requests     ServiceRequest[]
   tasks        Task[]
@@ -621,8 +622,8 @@ model OrganizationSubscription {
   createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  organization Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  tier         SubscriptionTier   @relation(fields: [tierId], references: [id], onDelete: Restrict)
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  tier         SubscriptionTier @relation(fields: [tierId], references: [id], onDelete: Restrict)
 
   @@index([tierId])
   @@map("organization_subscriptions")
@@ -657,9 +658,9 @@ model Invoice {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  organization Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  paidBy       User?          @relation("InvoicePaidBy", fields: [paidByUserId], references: [id], onDelete: SetNull)
-  createdBy    User?          @relation("InvoiceCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  organization Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  paidBy       User?             @relation("InvoicePaidBy", fields: [paidByUserId], references: [id], onDelete: SetNull)
+  createdBy    User?             @relation("InvoiceCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   lineItems    InvoiceLineItem[]
 
   @@unique([organizationId, number])
@@ -717,10 +718,10 @@ model UsageMeter {
 /// composition and stacking (Growth includes Creative; Strategy includes both).
 /// Money is integer minor units in the pod's own `currency`.
 model CapabilityPod {
-  id       String  @id @default(uuid()) @db.Uuid
-  code     String  @unique @db.VarChar(40)
-  name     String  @db.VarChar(80)
-  tagline  String? @db.VarChar(200)
+  id          String  @id @default(uuid()) @db.Uuid
+  code        String  @unique @db.VarChar(40)
+  name        String  @db.VarChar(80)
+  tagline     String? @db.VarChar(200)
   description String? @db.VarChar(800)
 
   /// 0 when the pod is priced per credit rather than monthly.
@@ -734,9 +735,9 @@ model CapabilityPod {
   hoursIncluded     Int @default(0) @map("hours_included")
   peakHoursIncluded Int @default(0) @map("peak_hours_included")
 
-  managers    Int @default(0)
-  specialists Int @default(0)
-  agents      Int @default(0)
+  managers    Int     @default(0)
+  specialists Int     @default(0)
+  agents      Int     @default(0)
   teamSummary String? @map("team_summary") @db.VarChar(200)
 
   /// Codes of the pods this one carries — the stacking rule, stored as data.
@@ -744,10 +745,10 @@ model CapabilityPod {
   /// What the pod delivers, in the brief's own words.
   perks         String[] @default([])
 
-  minTermMonths Int @default(0) @map("min_term_months")
+  minTermMonths  Int     @default(0) @map("min_term_months")
   isCustomPriced Boolean @default(false) @map("is_custom_priced")
-  isActive      Boolean @default(true) @map("is_active")
-  sortOrder     Int     @default(0) @map("sort_order")
+  isActive       Boolean @default(true) @map("is_active")
+  sortOrder      Int     @default(0) @map("sort_order")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
@@ -783,4 +784,60 @@ model DemoRequest {
   @@index([createdAt])
   @@index([email])
   @@map("demo_requests")
+}
+
+/// The Client's Digital Desk — one onboarding record per organisation.
+///
+/// The desk is a section of the portal, not a separate site: the link we send only ever gets a
+/// signed-in person to this record, and every read goes through the tenant scope like any other row.
+enum OnboardingStatus {
+  INVITED
+  VIEWED
+  FORM_SUBMITTED
+  SNAPSHOT_SHARED
+  PLAN_SHARED
+  ACTIVE
+}
+
+model OnboardingProfile {
+  id             String           @id @default(uuid()) @db.Uuid
+  organizationId String           @unique @map("organization_id") @db.Uuid
+  status         OnboardingStatus @default(INVITED)
+
+  welcomeMessage String? @map("welcome_message") @db.Text
+  podId          String? @map("pod_id") @db.Uuid
+  managerUserId  String? @map("manager_user_id") @db.Uuid
+  clientLogoUrl  String? @map("client_logo_url") @db.VarChar(500)
+
+  discoveryAnswers     Json?     @map("discovery_answers")
+  discoverySubmittedAt DateTime? @map("discovery_submitted_at") @db.Timestamptz(3)
+
+  snapshotMarkdown    String?   @map("snapshot_markdown") @db.Text
+  snapshotSharedAt    DateTime? @map("snapshot_shared_at") @db.Timestamptz(3)
+  snapshotConfirmedAt DateTime? @map("snapshot_confirmed_at") @db.Timestamptz(3)
+
+  planMarkdown    String?   @map("plan_markdown") @db.Text
+  planSharedAt    DateTime? @map("plan_shared_at") @db.Timestamptz(3)
+  planConfirmedAt DateTime? @map("plan_confirmed_at") @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("onboarding_profiles")
+}
+
+/// A single-use, short-lived link to the desk. Only the SHA-256 of the token is stored.
+model OnboardingInvite {
+  id             String    @id @default(uuid()) @db.Uuid
+  organizationId String    @map("organization_id") @db.Uuid
+  email          String    @db.VarChar(200)
+  tokenHash      String    @unique @map("token_hash") @db.VarChar(64)
+  expiresAt      DateTime  @map("expires_at") @db.Timestamptz(3)
+  usedAt         DateTime? @map("used_at") @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([organizationId])
+  @@map("onboarding_invites")
 }
