@@ -10,7 +10,7 @@
 const STATS = [
   { value: '6', label: 'Capability pods', note: 'published, priced' },
   { value: '3', label: 'Clients per pod', note: 'strict maximum' },
-  { value: '48–120h', label: 'Delivery commitments', note: 'per priority' },
+  { value: '8–168h', label: 'Delivery commitments', note: 'per priority' },
   { value: '1:1', label: 'Agent per specialist', note: 'every pod' },
 ] as const;
 

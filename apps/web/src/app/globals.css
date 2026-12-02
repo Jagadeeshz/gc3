@@ -4028,3 +4028,206 @@ textarea:focus {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------ editorial bands
+ *
+ * The reference layout's two missing beats: a strip under the hero, and an editorial band with a dark
+ * figure block. Both are built from our own content — the strip carries the catalogue because we have no
+ * permission-cleared client marks, and the figure block carries the model's numbers because we have no
+ * testimonials to publish.
+ */
+.ed-strip {
+  border-top: 1px solid var(--color-border-hairline);
+  border-bottom: 1px solid var(--color-border-hairline);
+  background: #0b0a0f;
+  overflow: hidden;
+}
+
+.ed-strip__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 26px;
+  padding: 26px 0;
+}
+
+.ed-strip__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.ed-strip__name {
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.35vw, 19px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ed-strip__plus {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: rgba(242, 213, 130, 0.55);
+}
+
+.ed-about {
+  border-bottom: 1px solid var(--color-border-hairline);
+  padding: 96px 0;
+  background:
+    radial-gradient(60vw 40vw at 88% 12%, rgba(242, 213, 130, 0.05), transparent 62%),
+    #0d0c11;
+}
+
+.ed-about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 72px;
+  align-items: center;
+}
+
+.ed-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ghost-muted);
+}
+
+.ed-title {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.ed-lede {
+  margin: 20px 0 0;
+  max-width: 52ch;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--color-ghost-muted);
+}
+
+.ed-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ed-pill {
+  border: 1px solid var(--color-border-hairline);
+  border-radius: 9999px;
+  padding: 7px 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.66);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* the dark figure block, the way the reference sets its growth number */
+.ed-figures__card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(160deg, #15141b, #0c0b10 78%);
+  padding: 34px 34px 8px;
+}
+
+.ed-figures__rings {
+  position: absolute;
+  right: -14%;
+  top: -42%;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    rgba(242, 213, 130, 0.2) 0 1px,
+    transparent 1px 16px
+  );
+  /* drawn in the top-right corner only: across the figures it reads as a strikethrough */
+  -webkit-mask-image: radial-gradient(circle at 78% 22%, #000 6%, transparent 52%);
+  mask-image: radial-gradient(circle at 78% 22%, #000 6%, transparent 52%);
+  pointer-events: none;
+}
+
+.ed-figures__head {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.ed-figures__list {
+  position: relative;
+  margin: 22px 0 0;
+}
+
+.ed-figures__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 18px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ed-figures__row dt {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ed-figures__row dd {
+  grid-row: 1;
+  grid-column: 2;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-figures__row p {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+@media (max-width: 900px) {
+  .ed-about {
+    padding: 64px 0;
+  }
+
+  .ed-about__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .ed-strip__inner {
+    gap: 8px 16px;
+    padding: 20px 0;
+  }
+
+  .ed-strip__item {
+    gap: 16px;
+  }
+
+  .ed-strip__plus {
+    display: none;
+  }
+}

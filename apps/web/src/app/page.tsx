@@ -7,11 +7,10 @@ import { LandingStage } from '@/components/marketing/landing-stage';
 import { LandingSections } from '@/components/marketing/landing-sections';
 import { CommandPalette } from '@/components/marketing/command-palette';
 import { BookDemoDialog } from '@/components/marketing/book-demo';
-import { StatBand } from '@/components/marketing/stat-band';
 import { CapabilityGrid } from '@/components/marketing/capability-grid';
 import { JourneyRibbon } from '@/components/marketing/journey-ribbon';
+import { AboutBand, PodStrip } from '@/components/marketing/editorial-bands';
 import { GlowCards } from '@/components/marketing/glow-cards';
-import { ResourceCards } from '@/components/marketing/resource-cards';
 import { CtaBand } from '@/components/marketing/cta-band';
 
 export const metadata: Metadata = {
@@ -44,12 +43,13 @@ export default function HomePage() {
         <LandingSections />
       </div>
 
-      <StatBand />
+      <PodStrip />
+      <AboutBand />
+
       <CapabilityGrid />
       <JourneyRibbon />
 
       <GlowCards />
-      <ResourceCards />
       <CtaBand />
 
       <SiteFooter />
