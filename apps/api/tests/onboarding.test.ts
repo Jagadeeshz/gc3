@@ -158,6 +158,24 @@ describe('the client desk', () => {
     await request(app).post(`${API}/onboarding/accept`).send({ token: 'x'.repeat(32) }).expect(410);
   });
 
+  it('refuses to attach a pod that belongs to another tenant', async () => {
+    const { staff, organization } = await staffWithDesk();
+    const otherOrganization = await createOrganization();
+
+    const foreignPod = await prisma.pod.create({
+      data: { organizationId: otherOrganization.id, name: 'Team elsewhere', slug: `elsewhere-${Date.now().toString(36)}` },
+    });
+
+    const response = await authPatch(`${API}/onboarding/ops/${organization.id}/welcome`, staff.token, {
+      podId: foreignPod.id,
+    }).expect(404);
+
+    expect(response.body.error.code).toBe('NOT_FOUND');
+
+    const profile = await prisma.onboardingProfile.findUnique({ where: { organizationId: organization.id } });
+    expect(profile?.podId ?? null).toBeNull();
+  });
+
   it('starts a brand-new tenant invited, not active', async () => {
     const staff = await createStaff('PLATFORM_ADMIN');
     const organization = await createOrganization();

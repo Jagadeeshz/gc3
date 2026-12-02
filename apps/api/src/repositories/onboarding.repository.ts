@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import type { OnboardingDiscoveryAnswers, OnboardingProfileDTO, OnboardingQueueRow, OnboardingStatus } from '@gc3/types';
 import type { Prisma } from '../generated/prisma/client';
 import { prisma } from '../db/client';
+import { ApiError } from '../lib/api-error';
 import { recordAudit } from '../audit/audit-log';
 
 /**
@@ -152,6 +153,28 @@ export const onboardingRepository = {
     actorId: string | null,
   ): Promise<void> {
     await loadProfile(organizationId);
+
+    // A pod is tenant-owned: assigning one from another tenant would leak its name through the
+    // client's own desk. Checked here because the repository is the last place that can see it.
+    if (data.podId) {
+      const pod = await prisma.pod.findFirst({
+        where: { id: data.podId, organizationId, deletedAt: null },
+        select: { id: true },
+      });
+      if (!pod) {
+        throw new ApiError(404, 'NOT_FOUND', 'That pod does not belong to this organisation.');
+      }
+    }
+
+    if (data.managerUserId) {
+      const manager = await prisma.user.findFirst({
+        where: { id: data.managerUserId, platformRole: { not: null }, deletedAt: null },
+        select: { id: true },
+      });
+      if (!manager) {
+        throw new ApiError(404, 'NOT_FOUND', 'That manager is not a staff member.');
+      }
+    }
 
     await prisma.onboardingProfile.update({ where: { organizationId }, data });
 
