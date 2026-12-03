@@ -70,6 +70,9 @@ export function createApp(): Express {
   // general API budget: a brute force should not be able to spend a tenant's quota.
   app.use('/api/v1/auth/login', authRateLimit);
 
+  /** A single-use token endpoint: same budget as login, because it is the same kind of guess. */
+  app.use('/api/v1/onboarding/accept', authRateLimit);
+
   app.use('/api/v1', apiRateLimit, v1Router);
 
   app.use(notFoundHandler);

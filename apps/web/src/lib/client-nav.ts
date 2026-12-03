@@ -9,6 +9,7 @@ import {
   Package,
   Receipt,
   Settings,
+  Sparkles,
   UserCircle,
   Users,
   Wrench,
@@ -43,6 +44,7 @@ export interface ClientNavSection {
 
 const DELIVERY: readonly ClientNavItem[] = [
   { href: '/overview', label: 'Overview', icon: LayoutDashboard },
+  { href: '/onboarding', label: 'Client Desk', icon: Sparkles, ownerOnly: true },
   { href: '/subscription', label: 'My Subscription', icon: CreditCard, ownerOnly: true },
   { href: '/services', label: 'Services', icon: Wrench },
   { href: '/requests', label: 'Service Requests', icon: ClipboardList },

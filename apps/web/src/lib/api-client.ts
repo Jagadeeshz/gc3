@@ -76,7 +76,7 @@ export interface RequestOptions {
  * API answers 400, and if the token is missing it answers 401 — but there is no
  * code path where a component builds its own fetch and silently drops one.
  */
-async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const headers: Record<string, string> = { accept: 'application/json' };
 
   if (options.body !== undefined) {

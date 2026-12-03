@@ -1923,3 +1923,64 @@ at $25/credit), which does not exist yet — so the client subscription screen s
 plainly that pods are the catalogue you can move to and that moving is a commercial
 action by the account team, not a self-serve button. That is the next slice if the
 commercial model should also be the billing model.
+
+---
+
+# Phase 5 — The Client's Digital Desk
+
+A client's first two weeks used to happen in email: a discovery call, a document nobody could
+find afterwards, and a plan agreed verbally. This slice moves that into the portal as a section
+rather than a second site — the link we send only ever gets a signed-in person to their own
+tenant, which is the difference between an onboarding *link* and an onboarding *leak*.
+
+## What the client sees
+
+`/onboarding` — five sections on one page: welcome, business discovery (ten questions), business
+snapshot, first project plan, workspace. One page, not a wizard: a wizard can be walked backwards,
+and there is nothing to un-submit once a specialist has read it. The rail shows position; the
+sections hold the content.
+
+## The status machine, enforced in the repository
+
+`INVITED → VIEWED → FORM_SUBMITTED → SNAPSHOT_SHARED → PLAN_SHARED → ACTIVE`
+
+Two rules exist in code, not in a comment:
+
+1. **Nothing advances without the client's own confirmation.** A snapshot they never agreed to is
+   our opinion in a document.
+2. **Editing a confirmed document clears the confirmation.** Otherwise a client can approve one
+   text and have a different one shipped underneath them.
+
+Consequently `PATCH /onboarding/ops/:id/plan` returns 409 until `snapshotConfirmedAt` is set. The
+documented status machine allowed a plan to be shared early; the API does not, because a plan for
+a business nobody has agreed on is a guess.
+
+## Tenancy
+
+Every row carries `organization_id`; client reads go through `requireTenantScope` and the scope
+comes from the header, never the path. Staff routes take the organisation from the path and skip
+tenant scope deliberately — the header would be the wrong organisation by definition — and are
+gated on the new `onboarding:manage` permission (platform admin, operations manager, pod manager,
+management). A specialist and a client owner are both refused.
+
+## Invitations
+
+`OnboardingInvite` stores only the SHA-256 of the token, expires in seven days, and is single use.
+The raw link is returned exactly once, for a manager to paste into an email. The accept endpoint is
+public but carries the same rate limit as login: a single-use token endpoint is the same kind of
+guess. An expired token and an unknown token return the same 410.
+
+## Backfill
+
+The migration creates a profile for every existing organisation as `ACTIVE`. Without it, every
+client in their second year would be dropped into a welcome flow they finished long ago.
+
+## Verification
+
+- `tests/onboarding.test.ts` — **7/7**: the full walk to ACTIVE, the 409 on an early plan, the
+  confirmation being withdrawn when a confirmed snapshot is rewritten, one tenant never reading
+  another's desk, the queue refused to a client and to a specialist, a single-use hashed invite,
+  and a new tenant starting at `INVITED`.
+- Browser, against the real API: filled all ten discovery fields and submitted (status advanced,
+  answers persisted); shared a snapshot from the staff editor; the client's desk then showed the
+  snapshot text with the "This is accurate — confirm" control. Zero console errors.

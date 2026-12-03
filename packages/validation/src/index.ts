@@ -589,3 +589,5 @@ export const demoRequestSchema = z.object({
 });
 
 export type DemoRequestInput = z.infer<typeof demoRequestSchema>;
+
+export * from './onboarding';
