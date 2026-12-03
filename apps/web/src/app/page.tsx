@@ -7,10 +7,7 @@ import { LandingStage } from '@/components/marketing/landing-stage';
 import { LandingSections } from '@/components/marketing/landing-sections';
 import { CommandPalette } from '@/components/marketing/command-palette';
 import { BookDemoDialog } from '@/components/marketing/book-demo';
-import { CapabilityGrid } from '@/components/marketing/capability-grid';
-import { JourneyRibbon } from '@/components/marketing/journey-ribbon';
-import { AboutBand, PodStrip } from '@/components/marketing/editorial-bands';
-import { GlowCards } from '@/components/marketing/glow-cards';
+import { StitchLandingSections } from '@/components/marketing/stitch-landing';
 import { CtaBand } from '@/components/marketing/cta-band';
 
 export const metadata: Metadata = {
@@ -43,13 +40,10 @@ export default function HomePage() {
         <LandingSections />
       </div>
 
-      <PodStrip />
-      <AboutBand />
+      {/* S3–S7 ported from the Stitch export. The hero above, and the closing band and footer
+          below, stay as they were — those were excluded deliberately. */}
+      <StitchLandingSections />
 
-      <CapabilityGrid />
-      <JourneyRibbon />
-
-      <GlowCards />
       <CtaBand />
 
       <SiteFooter />
