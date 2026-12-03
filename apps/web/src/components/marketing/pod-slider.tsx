@@ -182,6 +182,7 @@ export function PodSlider() {
             return (
               <article
                 key={pod.name}
+                id={`pod-${pod.name.toLowerCase().replace(/[^a-z]/g, '')}`}
                 data-pod={pod.name}
                 className="pod-card pod-slide b-surface"
                 style={{ '--i': i } as React.CSSProperties}
