@@ -70,6 +70,18 @@ body {
 /* Every rim, rule and edge that already referenced the vendor spectrum now uses the brand four. */
 :root {
   --bindu-spectrum-gradient: var(--spectrum-line);
+
+  /* BINDU ships a 300-weight body and five intermediate weights. Open Sans at
+     300 is too light against a near-black ground, and the system only carries
+     three weights, so the scale is collapsed onto 400 / 600 / 700. Every heading
+     and label in the vendor CSS reads these tokens, so this is the whole change. */
+  --bindu-heading-weight: 700;
+  --bindu-body-weight: 400;
+  --bindu-body-weight-medium: 600;
+  --bindu-body-weight-label: 600;
+  --bindu-body-weight-strong: 700;
+  --bindu-mono-weight: 400;
+  --bindu-mono-weight-medium: 600;
 }
 
 @theme {
@@ -95,9 +107,11 @@ body {
   --color-gold-light: #E2C777;
   --color-gold-deep: #A97818;
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-source-serif), ui-serif, Georgia, serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  /* One family, three weights. The three names survive because hundreds of rules
+     reference them; what changes is that they no longer pick a different face. */
+  --font-sans: var(--font-open-sans), 'Open Sans', Calibri, Arial, sans-serif;
+  --font-display: var(--font-open-sans), 'Open Sans', Calibri, Arial, sans-serif;
+  --font-mono: var(--font-open-sans), 'Open Sans', Calibri, Arial, sans-serif;
 
   --radius-card: 14px;
 }
@@ -112,7 +126,23 @@ body {
   body {
     background-color: var(--color-void);
     color: var(--color-warm);
-    font-family: var(--font-sans);
+    font-family: 'Open Sans', Calibri, Arial, sans-serif;
+    font-weight: 400;
+  }
+
+  /* Hierarchy is size and weight, not a second typeface. */
+  h1,
+  h2,
+  h3 {
+    font-family: 'Open Sans', Calibri, Arial, sans-serif;
+    font-weight: 700;
+  }
+
+  button,
+  label,
+  th,
+  legend {
+    font-weight: 600;
   }
 
   /* Restrained editorial selection — gold only as an edge, never a wash. */
